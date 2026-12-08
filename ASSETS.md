@@ -1,6 +1,6 @@
 # Asset credits
 
-This repository contains only the compatibility scripts and documentation; it does not redistribute the original video, font, artwork or a copy of the KDE shell.
+This repository contains compatibility scripts, documentation and screenshots of the installed adaptation. It does not distribute the original video, font, standalone artwork or a copy of the KDE shell.
 
 The installer reads assets from the user's separate checkout of [Fizzy444/plasma-winterlock](https://github.com/Fizzy444/plasma-winterlock).
 
@@ -9,3 +9,5 @@ The installer reads assets from the user's separate checkout of [Fizzy444/plasma
 - KDE Plasma and Breeze source files installed on the user's system retain their original license and copyright notices.
 
 See the [original asset notices](https://github.com/Fizzy444/plasma-winterlock/blob/main/ASSETS.md) and original repository license notices. Credit for the visual design goes to Mithun A (Fizzy444).
+
+The screenshots in `screenshots/` demonstrate the Fedora adaptation. The original visual design and background remain credited to their respective rights holders; the scripts' GPL license does not grant additional rights to the depicted third-party artwork.

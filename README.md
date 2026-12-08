@@ -2,6 +2,18 @@
 
 A Fedora-friendly adaptation of [WinterLock](https://github.com/Fizzy444/plasma-winterlock) for KDE Plasma 6.
 
+## Screenshots
+
+### Lock screen
+
+![WinterLock clock and snowy forest background on Fedora KDE Plasma](screenshots/lockscreen.webp)
+
+### Unlock screen
+
+![WinterLock with the standard KDE Plasma password interface on Fedora](screenshots/unlock-screen.webp)
+
+Original visual design by [Fizzy444](https://github.com/Fizzy444/plasma-winterlock). Screenshots show the Fedora adaptation; the displayed account name has been hidden for privacy.
+
 ## Why this project exists
 
 I really liked the original WinterLock design by **Mithun A (Fizzy444)**, but when I installed it on Fedora KDE Plasma, my panels and application launcher stopped working. I could still open applications using keyboard shortcuts, but the desktop interface was no longer usable.
