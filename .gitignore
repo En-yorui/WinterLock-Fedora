@@ -1,0 +1,8 @@
+# Local media and build artifacts
+*.mp4
+*.ttf
+*.otf
+*.zip
+*.log
+.winterlock-stage.*
+__pycache__/
