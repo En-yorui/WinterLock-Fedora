@@ -2,7 +2,7 @@
 
 This repository contains compatibility scripts, documentation and screenshots of the installed adaptation. It does not distribute the original video, font, standalone artwork or a copy of the KDE shell.
 
-The installer reads assets from the user's separate checkout of [Fizzy444/plasma-winterlock](https://github.com/Fizzy444/plasma-winterlock).
+Both the lock-screen and the login-screen installers read assets from the user's separate checkout of [Fizzy444/plasma-winterlock](https://github.com/Fizzy444/plasma-winterlock).
 
 - The winter background video is distributed by the original project with separate permission. Its original author-provided terms apply; it is not covered by this repository's software license.
 - The Orbitron font is copyright 2018 The Orbitron Project Authors and licensed under the SIL Open Font License 1.1.

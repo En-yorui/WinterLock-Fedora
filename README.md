@@ -2,6 +2,8 @@
 
 A Fedora-friendly adaptation of [WinterLock](https://github.com/Fizzy444/plasma-winterlock) for KDE Plasma 6.
 
+> **New:** Separate boot-time login screen support for Fedora's Plasma Login Manager (PLM), tested by the maintainer on Fedora KDE Plasma 6.8.3. See [Login screen installation](#optional-login-screen-after-reboot).
+
 ## Screenshots
 
 ### Lock screen
@@ -31,7 +33,8 @@ This is an independent compatibility adaptation, not the original WinterLock pro
 - A temporary, 30-second preview that does not install the theme.
 - Refuses to overwrite an existing local shell.
 - Reversible installation; the uninstaller moves the adaptation to a backup rather than deleting it.
-- Does not write to `/usr/share` or modify the global theme.
+- The session lock-screen installer does not write to `/usr/share` or modify the global theme.
+- Optional, separate PLM login wallpaper with looping video and Orbitron clock after reboot.
 
 ## Requirements
 
@@ -45,7 +48,7 @@ The adaptation was used successfully on Fedora Plasma 6.8.3 by the maintainer. O
 sudo dnf install qt6-qtmultimedia kscreenlocker python3 git
 ```
 
-## Installation
+## Lock screen installation
 
 First, uninstall the original WinterLock if it is still installed. Do not delete any unrelated local shell.
 
@@ -84,7 +87,42 @@ bash install-fedora.sh --repo ../plasma-winterlock --preview --video "/path/to/b
 bash install-fedora.sh --repo ../plasma-winterlock --install --video "/path/to/background.mp4"
 ```
 
-## Uninstall
+## Optional: login screen after reboot
+
+The lock screen and the boot-time login screen are separate. This optional extension uses Plasma Login Manager's wallpaper plugin system, preserving KDE's original login and authentication UI. It can be installed independently of the session lock screen.
+
+**Tested:** the maintainer confirmed both the preview and the installed boot-time login screen on Fedora with Plasma Login Manager 6.8.3. Other releases and hardware have not been verified.
+
+### Preview
+
+```bash
+sudo dnf install qt6-qtmultimedia qt6-qtdeclarative-devel
+bash install-login-fedora.sh --preview --repo ../plasma-winterlock
+```
+
+The 30-second preview runs as an ordinary desktop window and changes no system files. It shows only the wallpaper and clock, not a simulated password prompt.
+
+### Install for the next boot
+
+Only continue after the preview works. Run as your regular user (not with `sudo`):
+
+```bash
+bash install-login-fedora.sh --install --repo ../plasma-winterlock
+```
+
+Type `YES` to confirm. The script requests sudo only for a system-wide wallpaper plugin and its separate PLM configuration file. It refuses conflicting explicit greeter settings rather than overwriting them. Save your work and reboot. Do not restart the display manager from your running session.
+
+### Remove the login wallpaper
+
+```bash
+bash uninstall-login-fedora.sh
+```
+
+Reboot afterwards. If graphical login is unavailable, use Ctrl+Alt+F3, sign in to your own account and run the login uninstaller using its full path. The existing session lock screen is unaffected.
+
+See [LOGIN.md](LOGIN.md) for additional details, limitations and rollback information.
+
+## Uninstall the session lock screen
 
 ```bash
 bash uninstall-fedora.sh
@@ -99,6 +137,8 @@ Use this repository's uninstaller, not the upstream WinterLock uninstaller, for 
 ## Updates and limitations
 
 The local shell is based on a copy of the installed version of Plasma. **Uninstall before every Plasma update**, then preview and reinstall on the new version. The original authentication and desktop components are kept in the copied shell; the visual QML modifications still have to be compatible with the installed version.
+
+For the separate PLM extension, uninstall before upgrading Plasma Login Manager and preview again on the new version. The login manager may blur the clock and wallpaper while showing the password field.
 
 The appearance is inspired by WinterLock, not an exact reproduction; for example, the original WinterFader is not copied in its entirety. Video playback may depend on Qt Multimedia's codecs and graphics support.
 
